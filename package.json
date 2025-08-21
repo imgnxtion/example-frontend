@@ -1,0 +1,42 @@
+{
+  "name": "global-rhythmic-tuning-synchronization",
+  "version": "2.1.0",
+  "description": "A project for global rhythmic tuning synchronization",
+  "main": "src/index.js",
+  "scripts": {
+    "cf:tunnel:serve": "webpack serve --mode production --port ${PORT:-8080}",
+    "cf:tunnel:open": "cloudflared tunnel --url http://localhost:${PORT:-8080} --name grits-tunnel",
+    "cf:worker:serve": "",
+    "cf:worker:publish": "wrangler publish",
+    "pm2": "pm2 start ecosystem.config.js --env production",
+    "dev": "webpack-dev-server --mode development --open",
+    "start": "webpack serve --mode production",
+    "build": "JWT_DECODE_SECURITY_KEY=\"${JWT_DECODE_SECURITY_KEY:-$(uuidgen)}\" webpack --mode production"
+  }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "babel-loader": "^10.0.0",
+    "css-loader": "^7.1.2",
+    "html-loader": "^5.1.0",
+    "html-webpack-plugin": "^5.6.4",
+    "mini-css-extract-plugin": "^2.9.4",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2",
+    "workbox-webpack-plugin": "^7.3.0"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "autoprefixer": "^10.4.21",
+    "flowbite": "^3.1.2",
+    "postcss": "^8.5.6",
+    "react-redux": "^9.2.0",
+    "tailwindcss": "^4.1.12",
+    "tone": "^15.2.11"
+  }
+}

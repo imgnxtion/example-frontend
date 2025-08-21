@@ -1,0 +1,5 @@
+./src/index.js
+3:// TODO: Implement audio playback controls
+
+./scripts/setup.sh
+4:# TODO: Clone repo (replace with actual repo URL if needed)

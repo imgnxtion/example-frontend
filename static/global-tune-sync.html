@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Tuning with JavaScript</title>
+  </head>
+
+  <body>
+    <h1>Tune Song to Reference Note (C4)</h1>
+    <input type="file" id="audioFile" accept="audio/*">
+    <button id="playButton">Play Tuned Song</button>
+
+    <script>
+      let audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      let audioBuffer = null;
+      let referenceFrequency = 261.63;  // Frequency of C4 (middle C) in Hz
+      let currentPlaybackRate = 1;  // Normal playback rate (no pitch shift initially)
+
+      // Function to load the audio file
+      document.getElementById('audioFile').addEventListener('change', function (event) {
+        let file = event.target.files[0];
+        if (file) {
+          let reader = new FileReader();
+          reader.onload = function (e) {
+            audioContext.decodeAudioData(e.target.result, function (buffer) {
+              audioBuffer = buffer;
+            });
+          };
+          reader.readAsArrayBuffer(file);
+        }
+      });
+
+      // Play button event listener to play the tuned audio
+      document.getElementById('playButton').addEventListener('click', function () {
+        if (!audioBuffer) {
+          alert("Please load an audio file first.");
+          return;
+        }
+
+        let source = audioContext.createBufferSource();
+        source.buffer = audioBuffer;
+
+        // Calculate playback rate to shift pitch to reference note (C4)
+        // Assume original pitch is A4 (440 Hz)
+        let originalFrequency = 440; // Frequency of A4 in Hz
+        currentPlaybackRate = referenceFrequency / originalFrequency;
+
+        // Set the playback rate to achieve the desired pitch shift
+        source.playbackRate.value = currentPlaybackRate;
+
+        // Connect to audio context and play the audio
+        source.connect(audioContext.destination);
+        source.start();
+      });
+    </script>
+  </body>
+
+</html>
